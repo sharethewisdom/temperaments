@@ -1,7 +1,12 @@
 *
 !README.md
 !.gitignore
+!.github/workflows/static.yml
 !pyproject.toml
 !src
 !src/temperaments
 !src/temperaments/__init__.py
+!html
+!html/*.svg
+!html/*.flac
+!html/index.html

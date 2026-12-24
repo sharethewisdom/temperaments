@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Musical temperaments</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 1.5rem;
+    }
+    aside {
+      margin-bottom: 1.5rem;
+    }
+    main {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    figure {
+      flex: 1 1 300px;
+      min-width: 0;
+      margin: 0;
+    }
+    object {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+    }
+    figcaption {
+      font-weight: bold;
+      margin: 0.5rem 0;
+    }
+    audio {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <img
+      alt="Music score showing a sequence of chords"
+      src="chords.preview.svg">
+  </aside>
+
+  <main>
+    <figure class="temperament">
+      <figcaption>Equal temperament</figcaption>
+      <object class="circle" type="image/svg+xml"
+              data="equal-temperament.svg"></object>
+      <audio controls preload="none">
+        <source src="equal-temperament.flac" type="audio/flac">
+      </audio>
+    </figure>
+
+    <figure class="temperament">
+      <figcaption>Quarter-comma meantone</figcaption>
+      <object class="circle" type="image/svg+xml"
+              data="quarter-comma-meantone.svg"></object>
+      <audio controls preload="none">
+        <source src="quarter-comma-meantone.flac" type="audio/flac">
+      </audio>
+    </figure>
+
+    <figure class="temperament">
+      <figcaption>Pythagorean tuning</figcaption>
+      <object class="circle" type="image/svg+xml"
+              data="pythagorean-tuning.svg"></object>
+      <audio controls preload="none">
+        <source src="pythagorean-tuning.flac" type="audio/flac">
+      </audio>
+    </figure>
+  </main>
+
+  <script>
+    // Each chord occupies one quarter note followed by one quarter rest.
+    // The MIDI tempo is quarter note = 90.
+    const secondsPerChord = 60 / 90;
+
+    document.querySelectorAll(".temperament").forEach(figure => {
+      const audio = figure.querySelector("audio");
+      const svgObject = figure.querySelector("object");
+
+      let polygons = [];
+
+      function hidePolygons() {
+        polygons.forEach(p => p.style.opacity = 0);
+      }
+
+      function updatePolygon() {
+        if (!polygons.length) return;
+
+        const index = Math.floor(audio.currentTime / secondsPerChord);
+
+        polygons.forEach((polygon, i) => {
+          polygon.style.opacity =
+            i === index && index < 12 ? 1 : 0;
+        });
+      }
+
+      function connectSvg() {
+        const doc = svgObject.contentDocument;
+        if (!doc) return;
+
+        polygons = Array.from(doc.getElementsByClassName("chord"));
+        hidePolygons();
+        updatePolygon();
+      }
+
+      if (svgObject.contentDocument?.documentElement) {
+        connectSvg();
+      } else {
+        svgObject.addEventListener("load", connectSvg, { once: true });
+      }
+
+      audio.addEventListener("timeupdate", updatePolygon);
+      audio.addEventListener("seeked", updatePolygon);
+      audio.addEventListener("play", updatePolygon);
+      audio.addEventListener("ended", hidePolygons);
+    });
+  </script>
+</body>
+</html>
