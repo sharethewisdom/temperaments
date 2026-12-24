@@ -1,0 +1,7 @@
+*
+!README.md
+!.gitignore
+!pyproject.toml
+!src
+!src/temperaments
+!src/temperaments/__init__.py
