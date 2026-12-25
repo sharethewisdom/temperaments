@@ -219,23 +219,23 @@ def main() -> None:
     def write_tuning_config(scale, path):
         table = create_fluidsynth_tuning(
             scale,
-            reference_note=60,
+            reference_note=69,
             chan=list(range(16)),
             bank=0,
-            prog=[0],
+            prog=list(range(128)),
         )
         path.write_text(table, encoding="utf-8")
         print("Created", path)
 
     # Quarter-comma meantone, with the wolf relocated to C#–Ab.
-    meantone_scale = create_quarter_comma_meantone_scale(number_down_fifths=4)
+    meantone_scale = create_quarter_comma_meantone_scale(number_down_fifths=7)
     # wolf_ratio = Rational(128, 125)
     # meantone_scale[1] /= wolf_ratio
     # meantone_scale[6] /= wolf_ratio
     write_tuning_config(meantone_scale, Path("meantone.cfg"))
 
     # Standard Pythagorean scale.
-    pythagorean_scale = create_pythagorean_scale(number_down_fifths=4)
+    pythagorean_scale = create_pythagorean_scale(number_down_fifths=7)
     # pythagorean_comma = Rational(531441, 524288)
     # pythagorean_scale[2] *= pythagorean_comma
     # pythagorean_scale[7] *= pythagorean_comma
