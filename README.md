@@ -1,1 +1,1 @@
-(page about tuning temperaments)[https://sharethewisdom.github.io/temperaments/]
+[page about tuning temperaments](https://sharethewisdom.github.io/temperaments/)
